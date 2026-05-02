@@ -8,6 +8,9 @@ const Dashboard = () => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
 
+  // Your live Render backend URL[cite: 1]
+  const API_URL = 'https://mern-task-backend-gsk6.onrender.com/api/tasks';
+
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -19,7 +22,7 @@ const Dashboard = () => {
 
   const fetchTasks = async (token) => {
     try {
-      const response = await axios.get('http://localhost:5000/api/tasks', {
+      const response = await axios.get(API_URL, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setTasks(response.data);
@@ -32,7 +35,7 @@ const Dashboard = () => {
     e.preventDefault();
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://localhost:5000/api/tasks', 
+      await axios.post(API_URL, 
         { title, description },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -48,7 +51,7 @@ const Dashboard = () => {
   const handleDeleteTask = async (id) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.delete(`http://localhost:5000/api/tasks/${id}`, {
+      await axios.delete(`${API_URL}/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchTasks(token); 
@@ -57,20 +60,18 @@ const Dashboard = () => {
     }
   };
 
-  // NEW: Edit Task Function
   const handleEditTask = async (task) => {
     const newTitle = window.prompt("Edit Task Title:", task.title);
     const newDesc = window.prompt("Edit Description:", task.description);
 
-    // Only update if the user typed a new title
     if (newTitle) {
       const token = localStorage.getItem('token');
       try {
-        await axios.put(`http://localhost:5000/api/tasks/${task._id}`, 
+        await axios.put(`${API_URL}/${task._id}`, 
           { title: newTitle, description: newDesc },
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        fetchTasks(token); // Refresh the list
+        fetchTasks(token); 
       } catch (error) {
         console.error('Error updating task', error);
       }

@@ -10,8 +10,8 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      // Check credentials with backend
-      const response = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      // Updated the URL to your live Render backend
+      const response = await axios.post('https://mern-task-backend-gsk6.onrender.com/api/auth/login', { email, password });
       
       // Save the login token to the browser
       localStorage.setItem('token', response.data.token);

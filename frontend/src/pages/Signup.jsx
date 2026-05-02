@@ -8,12 +8,12 @@ const Signup = () => {
   const navigate = useNavigate();
 
   const handleSignup = async (e) => {
-    e.preventDefault(); // Prevents the page from refreshing
+    e.preventDefault(); 
     try {
-      // Send data to backend
-      await axios.post('http://localhost:5000/api/auth/signup', { email, password });
+      // Updated the URL to your live Render backend
+      await axios.post('https://mern-task-backend-gsk6.onrender.com/api/auth/signup', { email, password });
       alert('Account created successfully! Please log in.');
-      navigate('/login'); // Send them to the login page
+      navigate('/login'); 
     } catch (error) {
       alert(error.response?.data?.message || 'Error signing up');
     }
